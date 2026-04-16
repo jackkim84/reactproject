@@ -1,14 +1,22 @@
-var express = require("express");
-var path = require("path");
-var app = express();
-var PORT = 8004;
+const express = require("express");
+const app = express();
+const path = require("path");
+const PORT = 8004;
 
-app.use(express.static(__dirname));
-app.get("/[^.]+$", function (req, res) {
-  res
-    .set("Content-Type", "text/html")
-    .sendFile(path.join(__dirname, "./index.html"));
+app.use(express.static(path.join(__dirname, "build")));
+
+app.get("/", function (req, res) {
+  res.sendFile(__dirname + "/build/index.html");
 });
+
+app.get("/faq", function (req, res) {
+  res.sendFile(__dirname + "/build/index.html");
+});
+
+app.get("/curriculum", function (req, res) {
+  res.sendFile(__dirname + "/build/index.html");
+});
+
 app.listen(PORT, () => {
   console.log(`server started on PORT ${PORT}`);
 });
